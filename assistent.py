@@ -1,7 +1,9 @@
+import os
+
 import openai
 
 # Configura la clau d'API d'OpenAI
-openai.api_key = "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"  # Substitueix amb la teva clau real
+openai.api_key = os.environ.get("OPENAI_API_KEY")
 
 # Funció per a cada assistent
 def investigacio_isin(isin):

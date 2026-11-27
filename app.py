@@ -1,11 +1,13 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+import os
+
 import openai
 
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}})
 
-openai.api_key = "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"  # Substitueix amb la clau real
+openai.api_key = os.environ.get("OPENAI_API_KEY")
 
 @app.route('/assistents/investigador', methods=['POST'])
 def investigador():

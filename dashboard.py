@@ -1,3 +1,5 @@
+import os
+
 import openai
 import dash
 from dash import dcc, html, Input, Output, State
@@ -5,7 +7,7 @@ import plotly.express as px
 import pandas as pd
 
 # Configura la clau d'API d'OpenAI
-openai.api_key = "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"  # Substitueix amb la teva clau d'API
+openai.api_key = os.environ.get("OPENAI_API_KEY")
 
 # Flask i Dash
 from flask import Flask
